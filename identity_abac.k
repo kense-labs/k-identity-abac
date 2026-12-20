@@ -1,6 +1,6 @@
 namespace identity_abac;
 import std;
-import .internal.core;
+import .internal.identity_abac_core;
 
 struct AbacDecision {
     ok:      bool = false,
@@ -34,7 +34,7 @@ fn evaluate_rule(
     if subj_clearance < res_class {
         return AbacDecision { ok: false, rc: 3, allowed: false };
     }
-    if require_business_hours && !core::in_hours(hour_utc, 8, 18) {
+    if require_business_hours && !identity_abac_core::in_hours(hour_utc, 8, 18) {
         return AbacDecision { ok: false, rc: 4, allowed: false };
     }
     return AbacDecision { ok: true, rc: 0, allowed: true };
