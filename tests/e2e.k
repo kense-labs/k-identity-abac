@@ -17,5 +17,16 @@ fn main() {
     // 03: after-hours allowed when business-hours guard disabled
     let r2 = identity_abac::evaluate_rule("t1", "t1", 2, 1, 22, false);
     assert(r2.ok && r2.allowed);
+    // diagnostic coverage
+    assert(identity_abac::abac_diagnostic(0) == "ok");
+    assert(identity_abac::abac_diagnostic(1) == "invalid_attributes_or_hour");
+    assert(identity_abac::abac_diagnostic(2) == "tenant_isolation_denied");
+    assert(identity_abac::abac_diagnostic(3) == "insufficient_clearance_level");
+    assert(identity_abac::abac_diagnostic(4) == "outside_allowed_time_window");
+    assert(identity_abac::abac_diagnostic(99) == "unknown_abac_error");
+    assert(identity_abac::abac_diagnostic(-1) == "unknown_abac_error");
+    // edge coverage
+    let e0 = identity_abac::evaluate_rule("", "t1", 2, 1, 10, true);
+    assert(!e0.ok && e0.rc == 1 && identity_abac::abac_diagnostic(e0.rc) == "invalid_attributes_or_hour");
     print("E2E OK");
 }
