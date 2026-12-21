@@ -8,7 +8,7 @@ struct AbacDecision {
     allowed: bool = false,
 }
 
-fn abac_diagnostic(rc: i64) -> const u8[:] {
+inline fn abac_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_attributes_or_hour"; }
     if rc == 2 { return "tenant_isolation_denied"; }
@@ -17,7 +17,7 @@ fn abac_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_abac_error";
 }
 
-fn evaluate_rule(
+inline fn evaluate_rule(
     subj_tenant:            const u8[:],
     res_tenant:             const u8[:],
     subj_clearance:         i64,
